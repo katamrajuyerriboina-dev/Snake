@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "VT323", monospace;
+  --font-mono: "VT323", monospace;
+
+  --color-glitch-cyan: #00ffff;
+  --color-glitch-magenta: #ff00ff;
+  --color-void: #000000;
+}
+
+@layer base {
+  body {
+    @apply bg-void text-glitch-cyan font-sans antialiased overflow-x-hidden;
+    background-image: radial-gradient(circle, #111 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+}
+
+@layer utilities {
+  .glitch-text {
+    position: relative;
+    text-shadow: 0.05em 0 0 var(--color-glitch-magenta),
+                 -0.025em -0.05em 0 var(--color-glitch-cyan),
+                 0.025em 0.05em 0 #00ff00;
+    animation: glitch 500ms infinite;
+  }
+
+  .glitch-border {
+    border: 2px solid var(--color-glitch-cyan);
+    box-shadow: 4px 4px 0 var(--color-glitch-magenta);
+  }
+
+  .static-noise {
+    background: url('https://media.giphy.com/media/oEI9uWUqnW3Fe/giphy.gif');
+    opacity: 0.05;
+    pointer-events: none;
+  }
+
+  .screen-tear {
+    animation: tear 3s infinite;
+  }
+}
+
+@keyframes glitch {
+  0% {
+    text-shadow: 0.05em 0 0 var(--color-glitch-magenta), -0.05em -0.025em 0 var(--color-glitch-cyan);
+  }
+  14% {
+    text-shadow: 0.05em 0 0 var(--color-glitch-magenta), -0.05em -0.025em 0 var(--color-glitch-cyan);
+  }
+  15% {
+    text-shadow: -0.05em -0.025em 0 var(--color-glitch-magenta), 0.025em 0.025em 0 var(--color-glitch-cyan);
+  }
+  49% {
+    text-shadow: -0.05em -0.025em 0 var(--color-glitch-magenta), 0.025em 0.025em 0 var(--color-glitch-cyan);
+  }
+  50% {
+    text-shadow: 0.025em 0.05em 0 var(--color-glitch-magenta), 0.05em 0 0 var(--color-glitch-cyan);
+  }
+  99% {
+    text-shadow: 0.025em 0.05em 0 var(--color-glitch-magenta), 0.05em 0 0 var(--color-glitch-cyan);
+  }
+  100% {
+    text-shadow: -0.025em 0 0 var(--color-glitch-magenta), -0.025em -0.025em 0 var(--color-glitch-cyan);
+  }
+}
+
+@keyframes tear {
+  0% { transform: translateX(0); }
+  5% { transform: translateX(-5px) skewX(5deg); }
+  10% { transform: translateX(0); }
+  50% { transform: translateX(0); }
+  55% { transform: translateX(5px) skewX(-5deg); }
+  60% { transform: translateX(0); }
+}
+
+@import url('https://fonts.googleapis.com/css2?family=VT323&display=swap');
